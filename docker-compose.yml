@@ -1,0 +1,12 @@
+services:
+  db_postgres:
+    image: postgres:15
+    container_name: postgres_apigames
+    environment:
+      POSTGRES_DB: apigames
+      POSTGRES_USER: asucilla
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data

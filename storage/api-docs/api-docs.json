@@ -1,0 +1,192 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Videojocs",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://127.0.0.1:8000/api"
+        }
+    ],
+    "paths": {
+        "/api/juegos": {
+            "get": {
+                "tags": [
+                    "Jocs"
+                ],
+                "summary": "Llistar tots els jocs",
+                "operationId": "c8ff147e019354047c1c3dd78bab5e52",
+                "responses": {
+                    "200": {
+                        "description": "Llista de jocs obtinguda correctament"
+                    },
+                    "401": {
+                        "description": "No autoritzat"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Jocs"
+                ],
+                "summary": "Crear un nou joc",
+                "description": "Store a newly created resource in storage.",
+                "operationId": "737d8d783536f372850ea122fb3596a7",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "titulo",
+                                    "fecha_salida",
+                                    "precio"
+                                ],
+                                "properties": {
+                                    "titulo": {
+                                        "type": "string",
+                                        "example": "Joc d'exemple"
+                                    },
+                                    "fecha_salida": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2024-01-01"
+                                    },
+                                    "precio": {
+                                        "type": "integer",
+                                        "example": 50
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Creat"
+                    },
+                    "422": {
+                        "description": "Error de validació"
+                    }
+                }
+            }
+        },
+        "/api/juegos/{id}": {
+            "get": {
+                "tags": [
+                    "Jocs"
+                ],
+                "summary": "Obtenir un joc per ID",
+                "description": "Display the specified resource.",
+                "operationId": "0580486145495b6cf67ec72fb702286e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Dades del joc"
+                    },
+                    "404": {
+                        "description": "No trobat"
+                    }
+                }
+            }
+        },
+        "/api/plataformas": {
+            "get": {
+                "tags": [
+                    "Plataformes"
+                ],
+                "summary": "Llistar totes les plataformes",
+                "operationId": "69f160c4f5406397276ee0956b4e142b",
+                "responses": {
+                    "200": {
+                        "description": "Llista de plataformes"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Plataformes"
+                ],
+                "summary": "Crear una nova plataforma",
+                "description": "Store a newly created resource in storage.",
+                "operationId": "e50bb5f835b7d82a743cfcfdaa1cb465",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nom"
+                                ],
+                                "properties": {
+                                    "nom": {
+                                        "type": "string",
+                                        "example": "Nintendo Switch"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Plataforma creada"
+                    },
+                    "422": {
+                        "description": "Error de validació"
+                    }
+                }
+            }
+        },
+        "/api/plataformas/{id}": {
+            "get": {
+                "tags": [
+                    "Plataformes"
+                ],
+                "summary": "Obtenir una plataforma per ID",
+                "description": "Display the specified resource.",
+                "operationId": "7329490f9a68eed4a26c11adc26298e0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Dades de la plataforma"
+                    },
+                    "404": {
+                        "description": "No trobada"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Jocs",
+            "description": "Jocs"
+        },
+        {
+            "name": "Plataformes",
+            "description": "Plataformes"
+        }
+    ]
+}
