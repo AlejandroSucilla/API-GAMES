@@ -22,7 +22,12 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('juegos', function (Blueprint $table) {
-            //
+            // 1. Elimina la restricción de la clave foránea
+            $table->dropForeign(['empresa_id']);
+
+            // 2. Elimina la columna
+            $table->dropColumn('empresa_id');
         });
     }
+
 };

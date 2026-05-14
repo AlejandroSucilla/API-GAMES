@@ -15,7 +15,7 @@ return new class extends Migration
                 $table->id();
                 $table->string('nom')->unique();
                 $table->enum('especie',['humano','alien','animal','robot']);
-                $table->date('ano_aparicion');
+                $table->integer('ano_aparicion');
                 $table->timestamps();
             });
     }

@@ -9,15 +9,6 @@ use OpenApi\Attributes as OA;
 
 class PlataformaController extends Controller
 {
-    #[OA\Get(
-        path: "/api/plataformas",
-        summary: "Llistar totes les plataformes",
-        tags: ["Plataformes"],
-        responses: [
-            new OA\Response(response: 200, description: "Llista de plataformes")
-        ]
-    )]
-
     public function index()
     {
         return response()->json(Plataforma::all(),200);
